@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { ScanLine, Cpu, CheckCircle2, AlertCircle, Upload, Download, FileText, Copy, Check } from "lucide-react";
-import { checkPythonEngine, EngineHealth, PYTHON_ENGINE_URL, triggerDownload } from "@/lib/engine";
+import { checkPythonEngine, engineApiUrl, EngineHealth, triggerDownload } from "@/lib/engine";
 
 export default function ScanPage() {
   const [health, setHealth] = useState<EngineHealth>({ online: false });
@@ -42,7 +42,7 @@ export default function ScanPage() {
       fd.append("mode", mode);
       fd.append("auto_crop", String(autoCrop));
       fd.append("output_format", outputFormat);
-      const res = await fetch(`${PYTHON_ENGINE_URL}/api/scan/enhance`, { method: "POST", body: fd });
+      const res = await fetch(engineApiUrl("/api/scan/enhance"), { method: "POST", body: fd });
       if (!res.ok) {
         const errText = await res.text();
         throw new Error(errText || `Scan failed (HTTP ${res.status})`);
@@ -74,7 +74,7 @@ export default function ScanPage() {
       const fd = new FormData();
       fd.append("file", file);
       fd.append("lang", lang);
-      const res = await fetch(`${PYTHON_ENGINE_URL}/api/ocr/extract`, { method: "POST", body: fd });
+      const res = await fetch(engineApiUrl("/api/ocr/extract"), { method: "POST", body: fd });
       const data = (await res.json()) as { text?: string; detail?: string };
       if (!res.ok) throw new Error(data.detail || `OCR failed (HTTP ${res.status})`);
       setOcrText(data.text || "");
@@ -93,7 +93,7 @@ export default function ScanPage() {
           <ScanLine className="w-6 h-6" style={{ color: "#818cf8" }} /> Document Scanner & OCR
         </h1>
         <p className="text-xs mt-0.5" style={{ color: "var(--muted)" }}>
-          Local Python FastAPI engine ({PYTHON_ENGINE_URL}) — OpenCV edge crop, perspective warp, shadow removal, B&W scan filter, and English/Hindi OCR.
+          Python FastAPI engine ({health.baseUrl || "same-origin /api or local :8000"}) — OpenCV edge crop, perspective warp, shadow removal, B&W scan filter, and English/Hindi OCR.
         </p>
       </div>
 

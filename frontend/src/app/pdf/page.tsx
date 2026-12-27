@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { FileText, Upload, Merge, Scissors, RotateCw, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 import { getPdfInfo, mergePdfs, extractPdfPages, splitPdfToZip, rotatePdf, PdfMetaInfo } from "@/lib/pdfBrowser";
-import { checkPythonEngine, EngineHealth, PYTHON_ENGINE_URL, triggerDownload } from "@/lib/engine";
+import { checkPythonEngine, engineApiUrl, EngineHealth, triggerDownload } from "@/lib/engine";
 import { formatBytes } from "@/lib/detectFile";
 
 export default function PdfPage() {
@@ -191,7 +191,7 @@ export default function PdfPage() {
               onClick={() => runAction(async () => {
                 const fd = new FormData();
                 fd.append("file", files[0].file);
-                const res = await fetch(`${PYTHON_ENGINE_URL}/api/pdf/compress`, { method: "POST", body: fd });
+                const res = await fetch(engineApiUrl("/api/pdf/compress"), { method: "POST", body: fd });
                 if (!res.ok) throw new Error(await res.text());
                 const blob = await res.blob();
                 triggerDownload(blob, `compressed_${files[0].file.name}`);
@@ -208,7 +208,7 @@ export default function PdfPage() {
               onClick={() => runAction(async () => {
                 const fd = new FormData();
                 fd.append("file", files[0].file);
-                const res = await fetch(`${PYTHON_ENGINE_URL}/api/pdf/extract-text`, { method: "POST", body: fd });
+                const res = await fetch(engineApiUrl("/api/pdf/extract-text"), { method: "POST", body: fd });
                 const data = (await res.json()) as { text?: string; pageCount?: number; detail?: string };
                 if (!res.ok) throw new Error(data.detail || "Extraction failed");
                 setExtractedText(data.text || "");

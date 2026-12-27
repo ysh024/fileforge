@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import mammoth from "mammoth";
 import { ArrowLeftRight, Download, Upload, Copy, Check, FileText } from "lucide-react";
 import { convertContent, ConvertFormat } from "@/lib/converters";
-import { checkPythonEngine, EngineHealth, PYTHON_ENGINE_URL, triggerDownload } from "@/lib/engine";
+import { checkPythonEngine, engineApiUrl, EngineHealth, triggerDownload } from "@/lib/engine";
 
 const FORMATS: ConvertFormat[] = ["json", "xml", "yaml", "csv", "md", "html", "txt"];
 
@@ -76,7 +76,7 @@ export default function ConvertPage() {
       const fd = new FormData();
       fd.append("text", output || input);
       fd.append("title", baseName);
-      const res = await fetch(`${PYTHON_ENGINE_URL}/api/docx/from-text`, { method: "POST", body: fd });
+      const res = await fetch(engineApiUrl("/api/docx/from-text"), { method: "POST", body: fd });
       if (!res.ok) throw new Error(await res.text());
       const blob = await res.blob();
       triggerDownload(blob, `${baseName}.docx`);

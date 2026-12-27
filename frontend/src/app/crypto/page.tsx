@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Lock, Unlock, ShieldCheck, Upload, Hash, Copy, Check, FileKey2 } from "lucide-react";
 import { encryptFileToFFEnc, decryptFFEncFile, sha256File, passwordStrength } from "@/lib/crypto";
-import { checkPythonEngine, EngineHealth, PYTHON_ENGINE_URL, triggerDownload } from "@/lib/engine";
+import { checkPythonEngine, engineApiUrl, EngineHealth, triggerDownload } from "@/lib/engine";
 import { formatBytes } from "@/lib/detectFile";
 
 type CryptoTab = "encrypt" | "decrypt" | "pdf-lock" | "pdf-unlock" | "hash";
@@ -43,7 +43,7 @@ export default function CryptoPage() {
         fd.append("file", file);
         fd.append(tab === "pdf-lock" ? "user_password" : "password", password);
         const endpoint = tab === "pdf-lock" ? "/api/pdf/encrypt" : "/api/pdf/decrypt";
-        const res = await fetch(`${PYTHON_ENGINE_URL}${endpoint}`, { method: "POST", body: fd });
+        const res = await fetch(engineApiUrl(endpoint), { method: "POST", body: fd });
         if (!res.ok) {
           const t = await res.text();
           throw new Error(t || `PDF operation failed (HTTP ${res.status})`);
