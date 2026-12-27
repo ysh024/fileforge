@@ -5,6 +5,7 @@ Convert, edit, encrypt/decrypt, merge, split, and scan documents & code files **
 - **`frontend/`** — Next.js 15 (App Router, TypeScript, Tailwind CSS) instant browser engine (**works offline & deploys to Vercel for `$0`**).
 - **`backend/`** — Local Python FastAPI heavy engine (`OpenCV` document scan, `Tesseract` OCR, accurate PDF/DOCX, native PDF AES-256 open-password encryption).
 
+**Repository:** https://github.com/ysh024/fileforge  
 **License:** [MIT](LICENSE) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 ---
@@ -29,12 +30,11 @@ Double-click **`start.bat`** on Windows (starts both Next.js UI + Python FastAPI
 
 ### Manual Start
 
-**Frontend (works standalone — zero backend required):**
+**From the project root (Browser-Only Mode — works immediately):**
 ```bash
-cd frontend
-npm install
 npm run dev
 ```
+Open **http://localhost:3000** in your browser. *(No Python backend required for Editor, Converter, `.ffenc` Crypto, PDF Merge/Split/Rotate, and Text Merge/Split.)*
 
 **Backend (optional — unlocks Scan, OCR, Native PDF Passwords, Compress, Extract Text, DOCX Export):**
 ```bash

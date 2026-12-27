@@ -1,0 +1,23 @@
+{
+  "name": "fileforge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FileForge — Hybrid offline file converter, editor, AES-256-GCM encryptor/decryptor, PDF merger/splitter, and Python OpenCV/OCR scanner suite.",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "lint": "npm --prefix frontend run lint",
+    "install:frontend": "npm --prefix frontend install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ysh024/fileforge.git"
+  },
+  "homepage": "https://github.com/ysh024/fileforge#readme",
+  "bugs": {
+    "url": "https://github.com/ysh024/fileforge/issues"
+  },
+  "author": "Yash Singh (ysh024)",
+  "license": "MIT"
+}
